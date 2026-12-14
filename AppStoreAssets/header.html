@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Product Page Header</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Design size 1920x823, rendered at 2x = 3840x1646 (21:9) */
+  body { width: 1920px; height: 823px; }
+  .canvas { width: 1920px; height: 823px; }
+
+  /* Focal message stays in the middle so no device crops it */
+  .center {
+    position: absolute; left: 50%; top: 50%; z-index: 3;
+    transform: translate(-50%, -50%);
+    text-align: center; width: 940px;
+  }
+  .logo { width: 104px; height: 104px; border-radius: 26px; background: #fff; padding: 8px;
+    box-shadow: 0 14px 34px rgba(20,10,80,.4); }
+  .logo img { width: 100%; height: 100%; display: block; }
+  .center .logo { margin: 0 auto 14px; }
+  .center .pill { font-size: 28px; margin-bottom: 10px; }
+  .center .headline { font-size: 118px; }
+  .center .grades { margin-top: 26px; }
+  .center .g { width: 92px; height: 92px; font-size: 56px; }
+  .center .sub { font-size: 34px; margin-top: 22px; }
+
+  .tag { position: absolute; z-index: 4; font-size: 24px; padding: 4px 20px; }
+  .lphone.sm { padding: 10px; border-radius: 44px; }
+  .lphone.sm img { border-radius: 36px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="swirl" id="swirl" viewBox="0 0 1920 823"></svg>
+  <div id="confetti"></div>
+
+  <!-- Real app screens on the sides (decorative; fine if cropped on narrow devices) -->
+  <div class="lphone sm" style="left:-50px; top:95px; width:560px; transform:rotate(-7deg);">
+    <img src="screens/level-test.png" alt="">
+  </div>
+  <div class="pill tag" style="left:150px; top:62px; transform:rotate(-7deg);">Thi theo từng vòng</div>
+
+  <div class="lphone sm" style="left:-20px; top:470px; width:500px; transform:rotate(5deg);">
+    <img src="screens/remove-words.png" alt="">
+  </div>
+  <div class="pill tag" style="left:250px; top:448px; transform:rotate(5deg);">Tìm từ thừa</div>
+
+  <div class="lphone sm" style="right:-50px; top:90px; width:560px; transform:rotate(6deg);">
+    <img src="screens/grade-picker.png" alt="">
+  </div>
+  <div class="pill tag" style="right:170px; top:60px; transform:rotate(6deg);">Lớp 1 đến Lớp 5</div>
+
+  <div class="lphone sm" style="right:-20px; top:470px; width:500px; transform:rotate(-5deg);">
+    <img src="screens/listen-picture-2.png" alt="">
+  </div>
+  <div class="pill tag" style="right:220px; top:448px; transform:rotate(-5deg);">Nghe chọn tranh</div>
+
+  <!-- Curious marks around the question -->
+  <div class="mark" style="left:600px; top:120px; width:66px; height:66px; font-size:42px; background:var(--pink); transform:rotate(-14deg);">?</div>
+  <div class="mark" style="right:600px; top:150px; width:54px; height:54px; font-size:34px; background:var(--cyan); transform:rotate(12deg);">?</div>
+  <div class="mark" style="left:640px; bottom:110px; width:46px; height:46px; font-size:28px; background:var(--green); transform:rotate(10deg);">!</div>
+  <div class="star" style="right:630px; bottom:120px; font-size:46px;">★</div>
+  <div class="star" style="left:700px; top:40px; font-size:30px;">★</div>
+
+  <div class="center">
+    <div class="logo"><img src="logo.png" alt=""></div>
+    <div class="pill">LUYỆN THI IOE TIỂU HỌC</div>
+    <div class="headline">Bé học <span class="hl">lớp mấy?</span></div>
+    <div class="grades">
+      <div class="g g1" style="transform:translateY(-6px) rotate(-6deg);">1</div>
+      <div class="g g2" style="transform:translateY(6px) rotate(4deg);">2</div>
+      <div class="g g3" style="transform:translateY(-10px);">3</div>
+      <div class="g g4" style="transform:translateY(4px) rotate(-4deg);">4</div>
+      <div class="g g5" style="transform:translateY(-4px) rotate(6deg);">5</div>
+    </div>
+    <div class="sub">Lớp nào cũng có đề IOE, vừa chơi vừa học</div>
+  </div>
+</div>
+
+<script>
+  // Seven colored arcs echoing the app icon's swirl, around the center message.
+  const colors = ['#EC2135','#97198F','#34318F','#1AA9E1','#8BC53F','#FBB314','#EB0F67'];
+  const svg = document.getElementById('swirl');
+  const cx = 960, cy = 411, r = 450;
+  colors.forEach((c, i) => {
+    const a0 = (i * 360 / 7 - 90) * Math.PI / 180;
+    const a1 = a0 + 95 * Math.PI / 180;
+    const off = 55;
+    const ox = cx + Math.cos(a0 + Math.PI / 2) * off;
+    const oy = cy + Math.sin(a0 + Math.PI / 2) * off;
+    const x0 = ox + r * Math.cos(a0), y0 = oy + r * Math.sin(a0);
+    const x1 = ox + r * Math.cos(a1), y1 = oy + r * Math.sin(a1);
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`);
+    p.setAttribute('stroke', c);
+    p.setAttribute('stroke-width', 30);
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('fill', 'none');
+    p.setAttribute('opacity', '.55');
+    svg.appendChild(p);
+  });
+
+  // Fixed-seed confetti so every render is identical.
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const conf = document.getElementById('confetti');
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti';
+    const w = 8 + rnd() * 10;
+    d.style.cssText = `left:${560 + rnd() * 800}px; top:${rnd() * 823}px; width:${w}px; height:${w * 0.5}px;
+      background:${colors[i % colors.length]}; transform:rotate(${rnd() * 180}deg);`;
+    conf.appendChild(d);
+  }
+</script>
+</body>
+</html>

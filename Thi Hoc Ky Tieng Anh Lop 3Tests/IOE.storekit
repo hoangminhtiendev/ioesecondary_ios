@@ -1,0 +1,165 @@
+{
+  "identifier": "1A2B3C4D",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "289000",
+      "familyShareable": false,
+      "internalID": "6700000001",
+      "localizations": [
+        {
+          "description": "Mở khóa 2 lớp",
+          "displayName": "Mở khóa 2 lớp",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe.pack_2",
+      "referenceName": "ioe.pack_2",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "289000",
+      "familyShareable": false,
+      "internalID": "6700000002",
+      "localizations": [
+        {
+          "description": "Mở khóa 2 lớp (lần 2)",
+          "displayName": "Mở khóa 2 lớp (lần 2)",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe.pack_2_b",
+      "referenceName": "ioe.pack_2_b",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "399000",
+      "familyShareable": false,
+      "internalID": "6700000003",
+      "localizations": [
+        {
+          "description": "Mở khóa 3 lớp",
+          "displayName": "Mở khóa 3 lớp",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe.pack_3",
+      "referenceName": "ioe.pack_3",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "499000",
+      "familyShareable": false,
+      "internalID": "6700000004",
+      "localizations": [
+        {
+          "description": "Mở khóa 4 lớp",
+          "displayName": "Mở khóa 4 lớp",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe.pack_4",
+      "referenceName": "ioe.pack_4",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "599000",
+      "familyShareable": false,
+      "internalID": "6700000005",
+      "localizations": [
+        {
+          "description": "Mở khóa tất cả các lớp",
+          "displayName": "Mở khóa tất cả các lớp",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe.allgrades.lifetime",
+      "referenceName": "ioe.allgrades.lifetime",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "159000",
+      "familyShareable": false,
+      "internalID": "6700000006",
+      "localizations": [
+        {
+          "description": "Mở khóa Lớp 1",
+          "displayName": "Mở khóa Lớp 1",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe1Premium",
+      "referenceName": "ioe1Premium",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "159000",
+      "familyShareable": false,
+      "internalID": "6700000007",
+      "localizations": [
+        {
+          "description": "Mở khóa Lớp 2",
+          "displayName": "Mở khóa Lớp 2",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe2Premium",
+      "referenceName": "ioe2Premium",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "159000",
+      "familyShareable": false,
+      "internalID": "6700000008",
+      "localizations": [
+        {
+          "description": "Mở khóa Lớp 3",
+          "displayName": "Mở khóa Lớp 3",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe1year",
+      "referenceName": "ioe1year",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "159000",
+      "familyShareable": false,
+      "internalID": "6700000009",
+      "localizations": [
+        {
+          "description": "Mở khóa Lớp 4",
+          "displayName": "Mở khóa Lớp 4",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe4Premium",
+      "referenceName": "ioe4Premium",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "159000",
+      "familyShareable": false,
+      "internalID": "6700000010",
+      "localizations": [
+        {
+          "description": "Mở khóa Lớp 5",
+          "displayName": "Mở khóa Lớp 5",
+          "locale": "vi"
+        }
+      ],
+      "productID": "ioe5Premium",
+      "referenceName": "ioe5Premium",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "vi",
+    "_storefront": "VNM"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

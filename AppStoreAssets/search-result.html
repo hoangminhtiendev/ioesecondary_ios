@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Search Result Asset</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Design size 1920x1280, rendered at 2x = 3840x2560 (3:2) */
+  body { width: 1920px; height: 1280px; }
+  .canvas { width: 1920px; height: 1280px; }
+
+  .copy { position: absolute; left: 100px; top: 50%; transform: translateY(-50%); width: 860px; z-index: 3; }
+  .logo { width: 128px; height: 128px; border-radius: 30px; background: #fff; padding: 10px;
+    box-shadow: 0 14px 34px rgba(20,10,80,.4); }
+  .logo img { width: 100%; height: 100%; display: block; }
+  .copy .top { display: flex; align-items: center; gap: 26px; margin-bottom: 26px; }
+  .copy .pill { font-size: 30px; }
+  .copy .headline { font-size: 112px; }
+  .copy .grades { justify-content: flex-start; margin-top: 30px; gap: 16px; }
+  .copy .g { width: 84px; height: 84px; font-size: 50px; }
+  .copy .facts { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .copy .feat { font-size: 35px; }
+  .copy .feat b { width: 50px; height: 50px; font-size: 28px; }
+
+  .tag { position: absolute; z-index: 4; font-size: 30px; padding: 6px 24px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="swirl" id="swirl" viewBox="0 0 1920 1280"></svg>
+  <div id="confetti"></div>
+
+  <div class="copy">
+    <div class="top">
+      <div class="logo"><img src="logo.png" alt=""></div>
+      <div class="pill">VỪA CHƠI VỪA HỌC</div>
+    </div>
+    <div class="headline">Luyện thi IOE<br><span class="hl">Lớp 1 đến Lớp 5</span></div>
+    <div class="grades">
+      <div class="g g1" style="transform:rotate(-6deg);">1</div>
+      <div class="g g2" style="transform:translateY(6px) rotate(4deg);">2</div>
+      <div class="g g3" style="transform:translateY(-6px);">3</div>
+      <div class="g g4" style="transform:translateY(4px) rotate(-4deg);">4</div>
+      <div class="g g5" style="transform:rotate(6deg);">5</div>
+    </div>
+    <div class="facts">
+      <div class="feat"><b>✓</b>Hàng chục nghìn câu hỏi, 7 dạng bài</div>
+      <div class="feat"><b>✓</b>Bám sát chương trình tiếng Anh tiểu học</div>
+      <div class="feat"><b>✓</b>Giải thích chi tiết từng câu</div>
+      <div class="feat"><b>✓</b>Đề cấp trường, xã, tỉnh, quốc gia</div>
+    </div>
+  </div>
+
+  <div class="lphone" style="left:1000px; top:150px; width:860px; transform:rotate(-4deg); z-index:1;">
+    <img src="screens/grade-picker.png" alt="">
+  </div>
+  <div class="pill tag" style="left:1030px; top:112px; transform:rotate(-4deg);">Chọn lớp của bé</div>
+
+  <div class="lphone" style="left:1020px; top:680px; width:820px; transform:rotate(3deg); z-index:2;">
+    <img src="screens/listen-picture-2.png" alt="">
+  </div>
+  <div class="pill tag" style="left:1560px; top:650px; transform:rotate(3deg);">Nghe chọn tranh</div>
+
+
+  <div class="mark" style="left:1840px; top:520px; width:58px; height:58px; font-size:36px; background:var(--pink); transform:rotate(12deg); z-index:5;">?</div>
+  <div class="star" style="left:930px; top:120px; font-size:46px;">★</div>
+</div>
+
+<script>
+  // Seven-arc swirl from the app icon, behind the phones.
+  const colors = ['#EC2135','#97198F','#34318F','#1AA9E1','#8BC53F','#FBB314','#EB0F67'];
+  const svg = document.getElementById('swirl');
+  const cx = 1420, cy = 640, r = 560;
+  colors.forEach((c, i) => {
+    const a0 = (i * 360 / 7 - 90) * Math.PI / 180;
+    const a1 = a0 + 95 * Math.PI / 180;
+    const off = 60;
+    const ox = cx + Math.cos(a0 + Math.PI / 2) * off;
+    const oy = cy + Math.sin(a0 + Math.PI / 2) * off;
+    const x0 = ox + r * Math.cos(a0), y0 = oy + r * Math.sin(a0);
+    const x1 = ox + r * Math.cos(a1), y1 = oy + r * Math.sin(a1);
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`);
+    p.setAttribute('stroke', c);
+    p.setAttribute('stroke-width', 36);
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('fill', 'none');
+    p.setAttribute('opacity', '.6');
+    svg.appendChild(p);
+  });
+
+  // Fixed-seed confetti so every render is identical.
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const conf = document.getElementById('confetti');
+  for (let i = 0; i < 36; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti';
+    const w = 8 + rnd() * 10;
+    d.style.cssText = `left:${rnd() * 1920}px; top:${rnd() * 1280}px; width:${w}px; height:${w * 0.5}px;
+      background:${colors[i % colors.length]}; transform:rotate(${rnd() * 180}deg);`;
+    conf.appendChild(d);
+  }
+</script>
+</body>
+</html>

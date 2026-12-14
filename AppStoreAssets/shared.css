@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=block');
+
+:root {
+  --blue: #4B48FD;
+  --indigo: #2B1FA8;
+  --red: #EC2135;
+  --pink: #EB0F67;
+  --yellow: #FBB314;
+  --green: #8BC53F;
+  --cyan: #1AA9E1;
+  --navy: #34318F;
+  --purple: #97198F;
+  --orange: #FF7520;
+  --ink: #1E1B4B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, #6E6BFF 0%, transparent 55%),
+    radial-gradient(circle at 10% 90%, #8A3BE0 0%, transparent 45%),
+    radial-gradient(circle at 92% 10%, #2E8BFF 0%, transparent 45%),
+    linear-gradient(135deg, #3B36E8 0%, #2B1FA8 100%);
+}
+
+.swirl { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Floating "question" cards */
+.card {
+  position: absolute;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(20, 10, 80, .35), 0 3px 0 rgba(255,255,255,.6) inset;
+  padding: 18px 22px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.card .label {
+  font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: #7C7AA8; margin-bottom: 6px;
+}
+
+.box {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 76px; border-radius: 14px;
+  border: 4px solid #D9D7F5; font-size: 46px; font-weight: 800; color: var(--ink);
+  margin-right: 8px; background: #F7F6FF;
+}
+.box.active { border-color: var(--orange); background: #FFF3EA; color: var(--orange); }
+
+.chip {
+  display: inline-block; padding: 6px 20px; border-radius: 999px;
+  font-size: 32px; font-weight: 700; margin: 4px 4px;
+  background: #EEF0FF; color: var(--blue); border: 3px solid #C9CBFF;
+}
+.chip.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.tick {
+  position: absolute; right: -16px; top: -16px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--green); color: #fff; font-size: 34px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 14px rgba(0,0,0,.25); border: 4px solid #fff;
+}
+
+.pill {
+  display: inline-block; padding: 8px 28px; border-radius: 999px;
+  background: var(--yellow); color: var(--ink);
+  font-weight: 800; letter-spacing: .08em;
+  box-shadow: 0 6px 0 #D9900A;
+}
+
+.headline {
+  color: #fff; font-weight: 800; line-height: .95;
+  text-shadow: 0 6px 0 rgba(30, 20, 120, .45), 0 18px 40px rgba(20, 10, 80, .45);
+}
+.headline .hl { color: var(--yellow); }
+
+.sub { color: #E4E3FF; font-weight: 600; }
+
+.star { position: absolute; color: var(--yellow); filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.dot { position: absolute; border-radius: 50%; }
+
+/* Landscape iPhone frame around a real app screenshot (2622x1206) */
+.lphone {
+  position: absolute;
+  background: #0E0E12;
+  padding: 14px;
+  border-radius: 64px;
+  box-shadow: 0 36px 70px rgba(10, 5, 60, .55), 0 0 0 3px #3A3A44 inset;
+}
+.lphone img { display: block; width: 100%; height: auto; border-radius: 52px; }
+
+.feat {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.28);
+  border-radius: 999px; padding: 10px 26px 10px 12px;
+  color: #fff; font-weight: 700;
+}
+.feat b {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--yellow); color: var(--ink); flex: none;
+}
+
+/* Grade bubbles, same colors as the in-app grade picker */
+.grades { display: flex; gap: 18px; justify-content: center; align-items: flex-end; }
+.g {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #fff; font-weight: 800;
+  border: 5px solid rgba(255,255,255,.9);
+  box-shadow: 0 10px 22px rgba(20,10,80,.35), inset 0 -6px 0 rgba(0,0,0,.12);
+  text-shadow: 0 3px 0 rgba(0,0,0,.18);
+}
+.g1 { background: linear-gradient(145deg, #FF9A4D, #FF5E5E); }
+.g2 { background: linear-gradient(145deg, #45DD8A, #12A06A); }
+.g3 { background: linear-gradient(145deg, #3FA9F5, #6A5AE0); }
+.g4 { background: linear-gradient(145deg, #F46AA6, #D63384); }
+.g5 { background: linear-gradient(145deg, #FFC81F, #F07D00); }
+
+/* Curious floating marks */
+.mark {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-weight: 800; color: #fff;
+  box-shadow: 0 8px 18px rgba(20,10,80,.3);
+}
+.confetti { position: absolute; border-radius: 4px; opacity: .9; }
+
+.bubble {
+  position: absolute; background: #fff; color: var(--ink); font-weight: 800;
+  border-radius: 30px; padding: 14px 28px; box-shadow: 0 14px 30px rgba(20,10,80,.35);
+}
+.bubble::after {
+  content: ""; position: absolute; left: 44px; bottom: -18px;
+  border-width: 20px 14px 0 14px; border-style: solid; border-color: #fff transparent transparent transparent;
+}

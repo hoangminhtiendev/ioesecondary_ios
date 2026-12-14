@@ -1,0 +1,21 @@
+{
+  "grade": 2,
+  "remote": {
+    "baseURL": "https://hoangminhtiendev.github.io/ioe2/urls/",
+    "files": [
+      "choosePhotoTopics",
+      "completeSentenceTopics",
+      "grammarTopics",
+      "multiChoiceTopics",
+      "pairingGameTopics",
+      "testTopics"
+    ]
+  },
+  "paywall": { "qualifier": "hơn", "questionCount": 7000 },
+  "questionsPerTest": 100,
+  "levels": [
+      { "key": "school",   "slotId": 1, "name": "School Round",     "icon": "grade_school",   "color": "green",  "topicIds": { "from": 1,  "to": 3 } },
+      { "key": "district", "slotId": 2, "name": "Commune Round",    "icon": "grade_district", "color": "orange", "topicIds": { "from": 4,  "to": 6 } },
+      { "key": "province", "slotId": 3, "name": "Provincial Round", "icon": "grade_province", "color": "purple", "topicIds": { "from": 7,  "to": 9 } }
+  ]
+}
